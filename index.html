@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espetinho do João</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: banca de rua, quente e direta
+   IDEA a placa pintada de uma barraca de espetinho, com a brasa acesa
+   PICTURE churrasqueira com espetos sobre carvão em brasa e fumaça subindo
+   COLOUR vermelho brasa, branco, amarelo farofa; carvão à noite
+   TYPE Bowlby One (letreiro) + Work Sans
+   LAYOUT faixa vermelha com nome e ilustração; cardápio em grade; barra de pedido fixa embaixo */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17100d);--ink:light-dark(#21140f,#fbeee6);--soft:light-dark(#6f5a4f,#c9b2a5);--card:light-dark(#fff3ea,#251914);--line:light-dark(#efd9ca,#3b2a22);--red:#c22a1b;--red2:#8e1b10;--gold:#ffb52e;--goldink:#3a2300}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+a{color:inherit}
+button,select,input,textarea{font:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:20;background:var(--red2);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:10px max(5vw,16px)}
+nav .logo{font-family:"Bowlby One",sans-serif;font-size:18px;text-decoration:none;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
+nav .links a:hover{color:var(--gold)}
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(44px,7.4vw,92px);line-height:.95}
+.hero h1 span{display:block;font-size:.42em;letter-spacing:.01em;margin-bottom:6px}
+.hero p{font-size:18px;max-width:30em;margin:18px 0 26px}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--gold);color:var(--goldink);font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.cta:hover{filter:brightness(1.06)}
+.cta:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.price-tag{display:inline-block;margin-left:14px;font-weight:600;opacity:.92}
+.fig{position:relative;height:clamp(260px,32vw,400px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.smoke{animation:rise 5s ease-in infinite;transform-box:fill-box;transform-origin:center}
+.smoke:nth-of-type(2){animation-delay:1.6s}.smoke:nth-of-type(3){animation-delay:3.2s}
+@keyframes rise{0%{opacity:0;transform:translateY(20px) scale(.8)}30%{opacity:.55}100%{opacity:0;transform:translateY(-90px) scale(1.4)}}
+.glow{animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.smoke,.glow{animation:none}html{scroll-behavior:auto}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
+.sec-head h2{font-size:clamp(32px,4.4vw,48px)}
+.sec-head p{margin:0;color:var(--soft);max-width:34em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.item{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.item .nm{font-weight:600;font-size:17px;line-height:1.25;flex:1}
+.item .pr{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.add{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.add:hover{background:var(--red2)}
+.add.done{background:var(--gold);color:var(--goldink)}
+.combos{background:var(--gold);color:var(--goldink)}
+.combos .sec-head p{color:#5a3a06}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.combo{background:#fff;color:#21140f;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 3px 0 #d9900f}
+.combo h3{font-size:22px}
+.combo .what{margin:0;color:#5c4a40;font-size:15px}
+.combo .big{font-family:"Bowlby One",sans-serif;font-size:30px;color:var(--red);white-space:nowrap}
+.combo label{font-size:14px;font-weight:600;display:block}
+.combo select{width:100%;min-height:44px;margin-top:4px;padding:0 10px;border:1px solid #d8c4b6;border-radius:10px;background:#fff;color:#21140f;font-size:16px}
+.combo .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.combo .addc{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.combo .addc:hover{background:var(--red2)}
+.sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.sides .grid{grid-template-columns:minmax(0,1fr)}
+.how ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.how li::marker{font-weight:700;color:var(--red)}
+.drinks{background:var(--card);border-block:1px solid var(--line)}
+.dgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 24px}
+.dgroups h3{font-size:22px;margin-bottom:10px}
+.dgroups .grid{grid-template-columns:minmax(0,1fr);gap:8px}
+.dgroups .item{background:var(--bg)}
+.dnote{margin:8px 0 0;font-size:14px;color:var(--soft)}
+footer{background:var(--red2);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer h2{font-size:clamp(28px,4vw,40px)}
+footer p{margin:6px 0 0}
+.note{font-size:13px;opacity:.8}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:var(--bg);transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding:12px max(5vw,16px)}
+.bar .sum{flex:1;font-weight:600}
+.bar .sum b{white-space:nowrap}
+.panel{position:fixed;inset:0;z-index:40;display:none}
+.panel.on{display:block}
+.shade{position:absolute;inset:0;background:rgba(20,10,6,.55)}
+.sheet{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.25)}
+.sheet header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.sheet h2{font-size:26px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.lines{flex:1;overflow:auto;padding:8px 20px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .t{font-weight:600}
+.line .s{grid-column:1;color:var(--soft);font-size:14px}
+.line .v{font-weight:700;white-space:nowrap;text-align:right}
+.qty{display:flex;align-items:center;gap:6px;grid-column:2;justify-self:end}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.qty span{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.empty{padding:30px 0;color:var(--soft);text-align:center}
+.form{padding:14px 20px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.form label{font-size:14px;font-weight:600}
+.form input,.form textarea{width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px}
+.form textarea{min-height:60px;resize:vertical}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--card)}
+.seg input{width:auto;margin:0;accent-color:var(--red)}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:700}
+.send{justify-content:center;width:100%;background:#1f9d55;color:#fff}
+.send[aria-disabled=true]{opacity:.5;pointer-events:none}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.print{justify-content:center;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.print[aria-disabled=true]{opacity:.5;pointer-events:none}
+#comanda{display:none}
+@media print{
+  @page{size:80mm auto;margin:4mm}
+  body{padding:0;background:#fff;color:#000}
+  body>*:not(#comanda){display:none!important}
+  #comanda{display:block;font:13px/1.35 "Courier New",monospace;color:#000;width:72mm}
+  #comanda h1{font:700 18px/1.2 "Courier New",monospace;text-align:center;margin:0 0 4px}
+  #comanda .c{text-align:center}
+  #comanda hr{border:0;border-top:1px dashed #000;margin:6px 0}
+  #comanda .l{display:flex;justify-content:space-between;gap:8px}
+  #comanda .sub{padding-left:3ch}
+  #comanda .tot{font-weight:700;font-size:15px}
+  #comanda .obs{font-weight:700;margin-top:4px}
+}
+@media (max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.sides{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){nav .links{width:100%;justify-content:space-between}.hero p{font-size:17px}.price-tag{display:block;margin:12px 0 0}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#topo">Espetinho do João</a>
+    <div class="links">
+      <a href="#espetinhos">Espetinhos</a>
+      <a href="#combos">Combos</a>
+      <a href="#acompanhamentos">Acompanhamentos</a>
+      <a href="#bebidas">Bebidas</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="topo">
+  <div class="wrap">
+    <div>
+      <h1><span>Espetinho</span>do João</h1>
+      <p>Espetinho feito na brasa, jantinha completa, combos no pão e bebida gelada. Monte seu pedido aqui e mande direto pelo WhatsApp.</p>
+      <a class="cta" href="#espetinhos">Ver cardápio</a>
+      <span class="price-tag">Espetinhos a partir de R$&nbsp;7</span>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="coal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf4a"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+          <linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a24"/><stop offset="1" stop-color="#1c120e"/></linearGradient>
+          <linearGradient id="meat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5532a"/><stop offset="1" stop-color="#6e2a12"/></linearGradient>
+          <linearGradient id="chs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e0a23a"/></linearGradient>
+          <linearGradient id="sau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2412d"/><stop offset="1" stop-color="#7a1d12"/></linearGradient>
+          <g id="cube"><rect x="-17" y="-17" width="34" height="34" rx="8" fill="url(#meat)"/><rect x="-13" y="-15" width="20" height="6" rx="3" fill="#d9774a" opacity=".7"/><path d="M-12 4h24M-12 11h24" stroke="#3b1406" stroke-width="3" stroke-linecap="round" opacity=".55"/></g>
+          <g id="cheese"><rect x="-17" y="-15" width="34" height="30" rx="5" fill="url(#chs)"/><path d="M-12 4h24M-12 10h24" stroke="#9a5a12" stroke-width="3" stroke-linecap="round" opacity=".6"/></g>
+          <g id="saus"><rect x="-19" y="-14" width="38" height="28" rx="14" fill="url(#sau)"/><rect x="-12" y="-11" width="18" height="5" rx="2.5" fill="#e0715a" opacity=".7"/></g>
+        </defs>
+        <g fill="#fff">
+          <ellipse class="smoke" cx="210" cy="150" rx="40" ry="26" opacity=".4"/>
+          <ellipse class="smoke" cx="330" cy="140" rx="46" ry="28" opacity=".4"/>
+          <ellipse class="smoke" cx="450" cy="150" rx="38" ry="24" opacity=".4"/>
+        </g>
+        <ellipse cx="330" cy="388" rx="270" ry="14" fill="#7d1a10" opacity=".55"/>
+        <rect x="120" y="300" width="20" height="84" fill="#2a1d18"/><rect x="520" y="300" width="20" height="84" fill="#2a1d18"/>
+        <rect x="80" y="236" width="500" height="80" rx="10" fill="url(#box)"/>
+        <rect x="80" y="236" width="500" height="8" rx="4" fill="#5a443b"/>
+        <rect x="100" y="250" width="460" height="26" rx="8" fill="url(#coal)" class="glow"/>
+        <g fill="#2a1a14" opacity=".55"><circle cx="130" cy="262" r="8"/><circle cx="190" cy="266" r="9"/><circle cx="260" cy="260" r="7"/><circle cx="330" cy="266" r="9"/><circle cx="400" cy="261" r="8"/><circle cx="470" cy="266" r="9"/><circle cx="530" cy="261" r="7"/></g>
+        <g id="skewers"></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="espetinhos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Espetinhos</h2>
+        <p>Toque no + para colocar no pedido.</p>
+      </div>
+      <div class="grid" id="espList"></div>
+    </div>
+  </section>
+
+  <section class="band combos" id="combos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Combos</h2>
+        <p>Escolha o espetinho de cada combo antes de adicionar.</p>
+      </div>
+      <div class="cgrid" id="comboList"></div>
+    </div>
+  </section>
+
+  <section class="band" id="acompanhamentos">
+    <div class="wrap sides">
+      <div>
+        <div class="sec-head"><h2>Acompanhamentos</h2></div>
+        <div class="grid" id="sideList"></div>
+      </div>
+      <div class="how">
+        <div class="sec-head"><h2>Como pedir</h2></div>
+        <ol>
+          <li>Escolha seus espetinhos, combos e acompanhamentos.</li>
+          <li>Abra o seu pedido na barra de baixo e confira tudo.</li>
+          <li>Coloque seu nome e diga se é retirada ou entrega.</li>
+          <li>Toque em “Enviar pelo WhatsApp” e o pedido chega pronto para o João.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="band drinks" id="bebidas">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Bebidas</h2>
+        <p>Para refrigerante 600 ml, diga o sabor na observação do pedido.</p>
+      </div>
+      <div class="dgroups" id="drinkList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Espetinho do João</h2>
+      <p>Pedidos pelo WhatsApp: <strong id="whatsText"></strong></p>
+          </div>
+    <a class="cta" id="whatsLink" href="#">Chamar no WhatsApp</a>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div class="sum" id="barSum"></div>
+    <button class="cta" id="openCart" type="button">Ver pedido</button>
+  </div>
+</div>
+
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="shade" id="shade"></div>
+  <div class="sheet">
+    <header><h2 id="cartTitle">Seu pedido</h2><button class="x" id="closeCart" type="button" aria-label="Fechar">×</button></header>
+    <div class="lines" id="lines"></div>
+    <form class="form" id="orderForm">
+      <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+      <label for="nome">Seu nome<input id="nome" autocomplete="name"></label>
+      <div class="seg" role="radiogroup" aria-label="Retirada ou entrega">
+        <label><input type="radio" name="tipo" id="tRet" value="Retirada" checked> Retirada</label>
+        <label><input type="radio" name="tipo" id="tEnt" value="Entrega"> Entrega</label>
+      </div>
+      <label for="end" id="endWrap" hidden>Endereço de entrega<input id="end" autocomplete="street-address"></label>
+      <label for="obs">Observação<textarea id="obs" placeholder="Ex.: espetinho bem passado, sem cebola no vinagrete"></textarea></label>
+      <div class="btns">
+        <button class="cta print" id="printBtn" type="button">Imprimir pedido</button>
+        <a class="cta send" id="send" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="comanda"></div>
+
+<script>
+{
+  // ===== Troque aqui o número do WhatsApp (DDI + DDD + número, só dígitos) =====
+  const WHATS = '5541998297277';
+  const WHATS_SHOW = '(41) 99829-7277';
+
+  const ESP = [
+    ['Alcatra',9],['Bananinha na mostarda',9],['Coração',9],['Tulipa',9],['Queijo coalho',9],
+    ['Sambiqueira',7],['Linguiça',7],['Kafta',9],['Pão de alho',8],['Borboletinha',9],
+    ['Costelinha de porco',9],['Xixo de alcatra',9],['Medalhão de queijo',9],['Medalhão de frango',9],['Medalhão de costela',9]
+  ].map(([n,p],i)=>({id:'e'+i,n,p}));
+
+  const COMBOS = [
+    {id:'c0',n:'Jantinha completa',d:'Arroz, vinagrete, farofa gourmet e dois espetinhos.',p:30,k:2},
+    {id:'c1',n:'Espetinho in box',d:'Arroz, vinagrete, farofa gourmet e um espetinho.',p:23,k:1},
+    {id:'c2',n:'Combo no pão de alho',d:'Pão de alho com um espetinho e maionese da casa.',p:18,k:1},
+    {id:'c3',n:'Combo no pão francês',d:'Pão francês com um espetinho, vinagrete e maionese da casa.',p:18,k:1},
+    {id:'c4',n:'Espetinho com acompanhamentos',d:'Um espetinho com farofa e vinagrete.',p:15,k:1}
+  ];
+
+  const DRINKS = [
+    {g:'Latas',items:[['Coca-Cola lata',7],['Coca-Cola Zero lata',7],['Fanta Laranja lata',7],['Fanta Uva lata',7],['Sprite lata',7]]},
+    {g:'Sucos Del Valle',note:'Verificar sabores disponíveis.',items:[['Suco de manga',7],['Suco de maracujá',7],['Suco de pêssego',7],['Suco de uva',7]]},
+    {g:'Chopp',items:[['Chopp de vinho 300 ml',10],['Chopp de vinho 500 ml',14],['Chopp pilsen 300 ml',9],['Chopp pilsen 500 ml',13]]},
+    {g:'Refrigerantes 600 ml',items:[['Refrigerante 600 ml (todos os sabores)',10]]}
+  ].map((d,gi)=>({...d,items:d.items.map(([n,p],i)=>({id:'d'+gi+'_'+i,n,p}))}));
+
+  const SIDES = [['Farofa gourmet',4],['Vinagrete',4]].map(([n,p],i)=>({id:'s'+i,n,p}));
+
+  const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = id => document.getElementById(id);
+
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem('ej-cart')||'[]'); if(!Array.isArray(cart)) cart=[]; } catch(e){ cart=[]; }
+  const save = () => { try { localStorage.setItem('ej-cart', JSON.stringify(cart)); } catch(e){} };
+
+  const itemCard = it => `<div class="item"><span class="nm">${esc(it.n)}</span><span class="pr">${brl(it.p)}</span><button class="add" type="button" data-add="${it.id}" aria-label="Adicionar ${esc(it.n)}">+</button></div>`;
+  $('espList').innerHTML = ESP.map(itemCard).join('');
+  $('sideList').innerHTML = SIDES.map(itemCard).join('');
+  $('drinkList').innerHTML = DRINKS.map(d=>`<div><h3>${esc(d.g)}</h3><div class="grid">${d.items.map(itemCard).join('')}</div>${d.note?`<p class="dnote">${esc(d.note)}</p>`:''}</div>`).join('');
+
+  const opts = ESP.map(e=>`<option>${esc(e.n)}</option>`).join('');
+  $('comboList').innerHTML = COMBOS.map(c=>`
+    <article class="combo">
+      <h3>${esc(c.n)}</h3>
+      <p class="what">${esc(c.d)}</p>
+      ${Array.from({length:c.k},(_,i)=>`<label for="${c.id}-${i}">${c.k>1?(i+1)+'º espetinho':'Espetinho'}<select id="${c.id}-${i}">${opts}</select></label>`).join('')}
+      <div class="row"><span class="big">${brl(c.p)}</span><button class="addc" type="button" data-combo="${c.id}">Adicionar</button></div>
+    </article>`).join('');
+
+  const all = {}; [...ESP,...SIDES,...DRINKS.flatMap(d=>d.items)].forEach(x=>all[x.id]=x);
+
+  function addLine(key,n,p,sub){
+    const f = cart.find(l=>l.key===key);
+    if(f) f.q++; else cart.push({key,n,p,sub,q:1});
+    save(); render();
+  }
+
+  function flash(btn,txt){
+    const old = btn.textContent; btn.classList.add('done'); btn.textContent = txt;
+    setTimeout(()=>{btn.classList.remove('done'); btn.textContent = old;},700);
+  }
+
+  document.addEventListener('click',e=>{
+    const a = e.target.closest('[data-add]');
+    if(a){ const it = all[a.dataset.add]; addLine(it.id,it.n,it.p,''); flash(a,'✓'); return; }
+    const c = e.target.closest('[data-combo]');
+    if(c){
+      const co = COMBOS.find(x=>x.id===c.dataset.combo);
+      const picks = Array.from({length:co.k},(_,i)=>$(co.id+'-'+i).value);
+      const sub = picks.join(' + ');
+      addLine(co.id+'|'+sub,co.n,co.p,sub); flash(c,'Adicionado ✓'); return;
+    }
+    const q = e.target.closest('[data-q]');
+    if(q){
+      const l = cart[+q.dataset.i]; if(!l) return;
+      l.q += +q.dataset.q; if(l.q<=0) cart.splice(+q.dataset.i,1);
+      save(); render();
+    }
+  });
+
+  const total = () => cart.reduce((s,l)=>s+l.p*l.q,0);
+  const count = () => cart.reduce((s,l)=>s+l.q,0);
+
+  function message(){
+    const tipo = document.querySelector('input[name=tipo]:checked').value;
+    const lines = cart.map(l=>`• ${l.q}x ${l.n}${l.sub?' ('+l.sub+')':''} — ${brl(l.p*l.q)}`);
+    let m = `Olá, Espetinho do João! Quero fazer um pedido:\n\n${lines.join('\n')}\n\nTotal: ${brl(total())}\n${tipo}`;
+    const nome = $('nome').value.trim(), end = $('end').value.trim(), obs = $('obs').value.trim();
+    if(tipo==='Entrega' && end) m += `: ${end}`;
+    if(nome) m += `\nNome: ${nome}`;
+    if(obs) m += `\nObservação: ${obs}`;
+    return m;
+  }
+
+  function updateSend(){
+    $('send').href = `https://wa.me/${WHATS}?text=${encodeURIComponent(message())}`;
+    $('send').setAttribute('aria-disabled', cart.length? 'false':'true');
+    $('printBtn').setAttribute('aria-disabled', cart.length? 'false':'true');
+  }
+
+  function render(){
+    const n = count();
+    $('bar').classList.toggle('on', n>0);
+    $('barSum').innerHTML = `${n} ${n===1?'item':'itens'} · <b>${brl(total())}</b>`;
+    $('total').textContent = brl(total());
+    $('lines').innerHTML = cart.length ? cart.map((l,i)=>`
+      <div class="line">
+        <span class="t">${esc(l.n)}</span><span class="v">${brl(l.p*l.q)}</span>
+        <span class="s">${l.sub?esc(l.sub)+' · ':''}${brl(l.p)} cada</span>
+        <span class="qty"><button type="button" data-q="-1" data-i="${i}" aria-label="Diminuir">−</button><span>${l.q}</span><button type="button" data-q="1" data-i="${i}" aria-label="Aumentar">+</button></span>
+      </div>`).join('') : '<p class="empty">Seu pedido está vazio. Escolha algo no cardápio.</p>';
+    updateSend();
+  }
+
+  function printOrder(){
+    if(!cart.length) return;
+    let num = 1;
+    try { num = (+localStorage.getItem('ej-num')||0) + 1; localStorage.setItem('ej-num', num); } catch(e){}
+    const now = new Date();
+    const tipo = document.querySelector('input[name=tipo]:checked').value;
+    const nome = $('nome').value.trim(), end = $('end').value.trim(), obs = $('obs').value.trim();
+    $('comanda').innerHTML = `
+      <h1>ESPETINHO DO JOÃO</h1>
+      <div class="c">Pedido nº ${num}</div>
+      <div class="c">${now.toLocaleDateString('pt-BR')} ${now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</div>
+      <hr>
+      ${nome?`<div>Cliente: ${esc(nome)}</div>`:''}
+      <div>${esc(tipo)}${tipo==='Entrega'&&end?': '+esc(end):''}</div>
+      <hr>
+      ${cart.map(l=>`<div class="l"><span>${l.q}x ${esc(l.n)}</span><span>${brl(l.p*l.q)}</span></div>${l.sub?`<div class="sub">${esc(l.sub)}</div>`:''}`).join('')}
+      <hr>
+      <div class="l tot"><span>TOTAL</span><span>${brl(total())}</span></div>
+      ${obs?`<hr><div class="obs">OBS: ${esc(obs)}</div>`:''}
+      <hr><div class="c">Obrigado pela preferência!</div>`;
+    try { window.print(); } catch(e){}
+  }
+  $('printBtn').addEventListener('click',printOrder);
+
+  const open = () => { $('panel').classList.add('on'); $('closeCart').focus(); };
+  const close = () => { $('panel').classList.remove('on'); $('openCart').focus(); };
+  $('openCart').addEventListener('click',open);
+  $('closeCart').addEventListener('click',close);
+  $('shade').addEventListener('click',close);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('panel').classList.contains('on')) close(); });
+  $('orderForm').addEventListener('submit',e=>e.preventDefault());
+  $('orderForm').addEventListener('input',()=>{ $('endWrap').hidden = !$('tEnt').checked; updateSend(); });
+
+  $('whatsText').textContent = WHATS_SHOW;
+  $('whatsLink').href = `https://wa.me/${WHATS}`;
+
+  // espetos na churrasqueira
+  const rows = [
+    ['cube','cheese','cube','cube'],['saus','saus','saus'],['cheese','cheese','cheese','cheese'],
+    ['cube','cube','cube','cube'],['saus','cube','saus']
+  ];
+  $('skewers').innerHTML = rows.map((r,i)=>{
+    const x = 150 + i*85, top = 92 + (i%2)*14;
+    const pieces = r.map((t,j)=>`<use href="#${t}" transform="translate(0 ${top + 22 + j*36})"/>`).join('');
+    return `<g transform="translate(${x} 0) rotate(${(i-2)*3} 0 240)">
+      <rect x="-2.5" y="${top-8}" width="5" height="${236-top+30}" rx="2.5" fill="#d9c3a5"/>
+      <rect x="-9" y="${top-24}" width="18" height="18" rx="4" fill="#8a5a33"/>
+      ${pieces}</g>`;
+  }).join('');
+
+  render();
+}
+</script>
+</body>
+</html>
