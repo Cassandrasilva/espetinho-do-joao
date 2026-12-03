@@ -51,12 +51,13 @@ nav .logo img{width:34px;height:34px;object-fit:cover;object-position:50% 12%;bo
 .gal .sec-head p{color:color-mix(in srgb,var(--bg) 75%,transparent)}
 .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 .strip figure{flex:0 0 clamp(220px,28vw,300px);margin:0;scroll-snap-align:start}
-.strip img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
-.strip figcaption{margin-top:8px;font-weight:600}
+.strip img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:16px;background:#3a2a20}
+@media (min-width:1000px){.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}.strip figure{flex:none}.gal .arrows{display:none}}
+.strip figcaption{margin-top:8px;font-weight:600;text-align:center}
 .arrows{display:flex;gap:8px}
 .arrows button{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--bg);font-size:20px;cursor:pointer}
-.combo .ph{margin:-20px -20px 4px;height:190px;border-radius:18px 18px 0 0;overflow:hidden;background:#ffe2a8;display:flex;align-items:flex-end;justify-content:center}
-.combo .ph img{width:100%;height:100%;object-fit:cover}
+.combo .ph{margin:-20px -20px 4px;aspect-ratio:1;border-radius:18px 18px 0 0;overflow:hidden;background:#ffe2a8;display:flex;align-items:flex-end;justify-content:center}
+.combo .ph img{width:100%;height:100%;object-fit:cover;object-position:center}
 .combo .ph.m img{width:auto;height:92%;object-fit:contain}
 .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
 .sec-head h2{font-size:clamp(32px,4.4vw,48px)}
